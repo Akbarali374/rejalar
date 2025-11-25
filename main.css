@@ -1,0 +1,233 @@
+/* BODY & BACKGROUND */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #ff0000, #000000, #3498db, #27ae60);
+  background-size: 800% 800%;
+  animation: colorShift 20s ease infinite;
+  padding-top: 50px;
+  overflow-x: hidden;
+}
+
+/* Rang almashishi */
+@keyframes colorShift {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 50%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Fade-in animatsiyasi */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Welcome Box */
+.welcome-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: linear-gradient(135deg, #ff0000, #27ae60, #3498db, #000000);
+  border-radius: 20px;
+  padding: 30px 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  color: white;
+  width: 90%;
+  max-width: 450px;
+  text-align: center;
+  z-index: 1000;
+  animation: popIn 1s forwards;
+}
+
+@keyframes popIn {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  60% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.welcome-box h2 {
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+.welcome-box p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.welcome-box button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(45deg, #ff0000, #3498db, #27ae60);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.welcome-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Planner Container */
+.planner-container {
+  background: rgba(255, 255, 255, 0.9);
+  width: 400px;
+  max-width: 95%;
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  animation: fadeIn 1s ease;
+  display: none; /* dastlab yashirin */
+}
+
+.planner-container h1 {
+  text-align: center;
+  color: #1a1a1a;
+  margin-bottom: 25px;
+  font-size: 28px;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* INPUT BOX */
+.input-box {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+input {
+  flex: 1;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #27ae60;
+  box-shadow: 0 0 12px rgba(39, 174, 96, 0.5);
+}
+
+button#addBtn {
+  padding: 12px 18px;
+  background: linear-gradient(45deg, #ff0000, #3498db, #27ae60);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+button#addBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* TASK LIST */
+ul {
+  list-style: none;
+  padding: 0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+li {
+  background: linear-gradient(90deg, #ff0000, #3498db, #27ae60, #000000);
+  color: white;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  cursor: default;
+  animation: pulse 3s ease infinite alternate;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 5px rgba(0,0,0,0.2); }
+  50% { transform: scale(1.03); box-shadow: 0 0 15px rgba(0,0,0,0.5); }
+  100% { transform: scale(1); box-shadow: 0 0 5px rgba(0,0,0,0.2); }
+}
+
+li:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+li span {
+  cursor: pointer;
+  color: #ff3333;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+li span:hover {
+  color: #ff0000;
+}
+
+/* SCROLLBAR */
+ul::-webkit-scrollbar {
+  width: 8px;
+}
+
+ul::-webkit-scrollbar-thumb {
+  background: rgba(52, 152, 219, 0.6);
+  border-radius: 10px;
+}
+
+ul::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 480px) {
+  .planner-container {
+    padding: 20px 15px;
+    width: 95%;
+  }
+
+  input {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  button#addBtn {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  li {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  .planner-container h1 {
+    font-size: 22px;
+  }
+
+  .welcome-box {
+    padding: 20px 15px;
+    font-size: 14px;
+  }
+}

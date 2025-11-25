@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akbarali Planner</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+  <!-- Welcome Pop-up -->
+  <div id="welcomeBox" class="welcome-box">
+    <h2>Akbaralining loyihasiga hush kelibsiz!</h2>
+    <p>
+      Bu loyiha orqali siz kunlik rejalaringizni yozishingiz, vazifalarni qo‘shishingiz va o‘chirishingiz mumkin. 
+      Loyihaning vazifalari sizning brauzeringizda saqlanadi, saytni yangilashingizga qaramay yo‘qolmaydi. 
+      Rangli va animatsiyali fon sizni quvontiradi va vazifalaringizni chiroyli ko‘rishga yordam beradi.
+    </p>
+    <button id="okBtn">OK</button>
+  </div>
+
+  <!-- Planner Container -->
+  <div class="planner-container">
+    <h1>Dynamic Planner</h1>
+
+    <div class="input-box">
+      <input id="taskInput" type="text" placeholder="Reja yozing...">
+      <button id="addBtn">Qo‘shish</button>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
